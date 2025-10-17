@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Currículum</title>
+    <style>
+      :root {
+        --card: #ffffff;
+        --bg: #f4f5f7;
+        --text: #111827;
+        --muted: #6b7280;
+        --accent: #4a53d1be; /* color de la banda diagonal: ajústalo a tu gusto */
+        --shadow: 0 14px 38px rgba(0, 0, 0, 0.1);
+        --radius: 22px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial,
+          sans-serif;
+      }
+      .cv {
+        max-width: 980px;
+        margin: 38px auto;
+        background: var(--card);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        position: relative;
+      }
+      /* Banda diagonal superior */
+      .banner {
+        height: 170px;
+        background: linear-gradient(
+          135deg,
+          var(--accent) 0 75%,
+          transparent 55% 100%
+        );
+      }
+      /* Cabecera con foto y datos */
+      .header {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        padding: 0 34px 28px 34px;
+      }
+      .photo {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 8px solid var(--card);
+        margin-top: -90px;
+        background: #e5e7eb;
+      }
+      .hgroup h1 {
+        margin: 6px 0 2px;
+        font-weight: 800;
+        line-height: 1.1;
+        font-size: clamp(28px, 4.6vw, 44px);
+      }
+      .hgroup .subtitle {
+        color: var(--muted);
+      }
+      .contact {
+        margin-top: 10px;
+        display: grid;
+        gap: 6px;
+      }
+      .contact a,
+      .contact span {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .ico {
+        font-style: normal;
+        opacity: 0.85;
+      }
+      /* Secciones */
+      .section {
+        padding: 26px 34px;
+        border-top: 1px solid #eef0f3;
+      }
+      .section h2 {
+        margin: 0 0 8px;
+        font-size: 22px;
+      }
+      .item {
+        margin: 14px 0;
+      }
+      .role {
+        font-weight: 700;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 26px;
+      }
+      .badges {
+        margin-top: 6px;
+      }
+      .badge {
+        display: inline-block;
+        margin: 6px 6px 0 0;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #f3f4f6;
+        font-size: 0.93rem;
+      }
+      /* Responsive */
+      @media (max-width: 760px) {
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+        .header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .photo {
+          margin-top: -100px;
+        }
+      }
+      /* Impresión */
+      @media print {
+        body {
+          background: #fff;
+        }
+        .cv {
+          box-shadow: none;
+          margin: 0;
+          border-radius: 0;
+        }
+        .banner {
+          height: 120px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="cv" role="document" aria-label="Currículum">
+      <div class="banner" aria-hidden="true"></div>
+
+      <!-- Cabecera -->
+      <header class="header">
+        <img class="photo" src="./IMG/Santiago.jpeg" alt="Santiago" />
+        <div class="hgroup">
+          <h1>Santiago Cabrera Muñoz</h1>
+          <div class="subtitle">
+            Estudiante de Ingeniería de sistemas · Florencia, Colombia
+          </div>
+          <div class="contact">
+            <span><span class="ico">📍</span> Florencia, Caquetá</span>
+            <a href="mailto:tu@email.com"
+              ><span class="ico">✉️</span> sant.cabrera@udla.edu.co</a
+            >
+            <a href="tel:+57XXXXXXXXXX"
+              ><span class="ico">☎️</span> +57 318 836 0499</a
+            >
+            <a
+              href="https://www.linkedin.com/in/tuusuario"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="ico">🔗</span> linkedin.com/in/tuusuario
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Objetivo -->
+      <section class="section">
+        <h2>Objetivo</h2>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid alias
+          ipsa, vel quidem nam, at et blanditiis excepturi qui assumenda illo
+          accusantium obcaecati perspiciatis ab veritatis quam possimus placeat
+          nobis.
+        </p>
+      </section>
+
+      <!-- Experiencia + Formación / Habilidades -->
+      <section class="section two-col">
+        <div>
+          <h2>Experiencia Profesional</h2>
+
+          <article class="item">
+            <div class="role">Atención al cliente — Lanchonete Ejemplo</div>
+            <div class="meta">01/2023 – 12/2023 · Passa Quatro</div>
+            <ul>
+              <li>Atendí a clientes, tomé pedidos y gestioné pagos.</li>
+              <li>
+                Mantuve el área limpia y organizada; apoyo en cierre de caja.
+              </li>
+            </ul>
+          </article>
+
+          <article class="item">
+            <div class="role">Niñera</div>
+            <div class="meta">01/2022 – 12/2022 · Servicio particular</div>
+            <ul>
+              <li>
+                Cuidado diario, apoyo en tareas y preparación de meriendas.
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div>
+          <h2>Formación</h2>
+          <article class="item">
+            <div class="role">Educación Media (Bachillerato)</div>
+            <div class="meta">Finalizada 12/2019</div>
+            <div class="role">Educación Superior (Universidad)</div>
+            <div class="meta">En curso — finalización 2025</div>
+          </article>
+
+          <h2>Habilidades</h2>
+          <div class="badges">
+            <span class="badge">Comunicación</span>
+            <span class="badge">Trabajo en equipo</span>
+            <span class="badge">Responsabilidad</span>
+            <span class="badge">Aprendizaje rápido</span>
+          </div>
+
+          <h2 style="margin-top: 16px">Idiomas</h2>
+          <ul>
+            <li>Español (nativo)</li>
+            <li>Ingles (intermedio)</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Sobre mí -->
+      <section class="section">
+        <h2>Sobre mí</h2>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus vel
+          enim optio iure unde debitis et assumenda. Quae, ducimus rem. Eligendi
+          ex non asperiores ducimus debitis esse suscipit quis excepturi?
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

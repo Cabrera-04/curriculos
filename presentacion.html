@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sobre nosotros</title>
+    <style>
+      :root {
+        --page: #f4f5f7; /* fondo de la página */
+        --card: #eeece4; /* color del rectángulo */
+        --text: #1f2937;
+        --muted: #6b7280;
+        --line: #d1d5db;
+        --shadow: 0 14px 38px rgba(0, 0, 0, 0.12);
+        --radius: 20px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--text);
+      } /* SIN cambiar tipografía */
+
+      /* Envoltura: centra vertical y horizontal */
+      .viewport-center {
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      /* Rectángulo */
+      .sobre-nosotros {
+        width: min(1040px, 92vw);
+        min-height: 50dvh; /* media pantalla */
+        background: var(--card);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 24px 20px;
+      }
+
+      /* Contenido interno (no toca la fuente del sitio) */
+      .sn-wrap {
+        max-width: 930px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .sn-sub {
+        letter-spacing: 0.25em;
+        font-weight: 700;
+        color: var(--muted);
+        margin: 6px 0 8px;
+      }
+      .sn-title {
+        margin: 0 0 12px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        font-size: clamp(36px, 7vw, 76px);
+      }
+      .sn-hr {
+        height: 1px;
+        background: var(--line);
+        border: 0;
+        margin: 30px 0 24px;
+      }
+
+      .sn-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 38px;
+        align-items: start;
+        justify-items: center;
+        padding: 4px 6px;
+      }
+      .sn-person {
+        display: grid;
+        justify-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .sn-person:focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 6px;
+        border-radius: 16px;
+      }
+      .sn-avatar {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #e5e7eb;
+        box-shadow: var(--shadow);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .sn-person:hover .sn-avatar {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+      }
+      .sn-name {
+        font-weight: 800;
+        letter-spacing: 0.28em;
+        font-size: 0.92rem;
+        border-bottom: 2px solid var(--line);
+        padding-bottom: 8px;
+      }
+
+      @media (max-width: 720px) {
+        .sn-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="viewport-center">
+      <section class="sobre-nosotros" aria-label="Sobre nosotros">
+        <div class="sn-wrap">
+          <div class="sn-sub">CONÓCENOS UN POCO</div>
+          <h1 class="sn-title">SOBRE NOSOTROS</h1>
+          <hr class="sn-hr" aria-hidden="true" />
+
+          <div class="sn-grid">
+            <!-- Persona 1 -->
+            <a
+              class="sn-person"
+              href="./curriculoCaro.html"
+              aria-label="Ver currículum de Carolina Chavarro"
+            >
+              <img
+                class="sn-avatar"
+                src="./IMG/Carolina.jpeg"
+                alt="FotoCaro"
+              />
+              <div class="sn-name">CAROLINA CHAVARRO</div>
+            </a>
+
+            <!-- Persona 2 -->
+            <a
+              class="sn-person"
+              href="./curriculoSanti.html"
+              aria-label="Ver currículum de Santiago Cabrera"
+            >
+              <img
+                class="sn-avatar"
+                src="./IMG/Santiago.jpeg"
+                alt="FotoSanti"
+              />
+              <div class="sn-name">SANTIAGO CABRERA</div>
+            </a>
+          </div>
+
+          <hr class="sn-hr" aria-hidden="true" />
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
